@@ -1,144 +1,178 @@
-# MaxPayne3MultiplayerReborn
-Offline multiplayer for Max Payne 3 (PC/Steam): play the game's own LAN modes against AI players with careers, factions, loadouts, looting and local progression.
+MAX PAYNE 3: MULTIPLAYER REBORN  -  Barnabots edition, version 0.9.2
+====================================================================
 
-# Max Payne 3: Multiplayer Reborn
+Offline multiplayer for Max Payne 3 (Steam PC, latest patch). Host a LAN match on your own and the empty slots
+fill with bots. Not made or endorsed by Rockstar Games. LAN only: do not take mods online. Nothing is sent to
+Rockstar.
 
-Play Max Payne 3's multiplayer offline, in **LAN mode only**. Host a match in the game's own LAN mode and the mod fills it with AI players who fight, level up and earn cash like real players. Your rank, unlocks and cash are saved in the mod's own files. Your Rockstar profile and single-player saves are never touched.
+IF YOU PAID MONEY FOR THIS MOD, YOU WERE SCAMMED -BGROUCHO
 
-> \*\*Status:\*\* in development. Features marked \*(experimental)\* are new and not yet fully tested.
 
-\---
 
-## Features
 
-**Game modes** (picked in the game's own lobby)
+INSTALL
+-------
+Copy everything in this zip into the game folder (the one with MaxPayne3.exe), for example
+  D:\Steam Library\steamapps\common\Max Payne 3\Max Payne 3\
+so that you get:
+  dinput8.dll                     Ultimate ASI Loader 10.1.3 (loads the plugin; MIT licence, see licenses\)
+  plugins\MP3Kex.asi              the plugin
+  plugins\MP3KexLogic.dll         its logic library
+  plugins\walk\ready\...          walk maps for maps without nav data
+  MultiplayerReborn.ini           Multiplayer Reborn's settings
+  MPReborn\MPEmulator\MultiplayerReborn_Players.ini   the AI player pool
+If you use the standalone Multiplayer Reborn, rename MultiplayerReborn.asi to MultiplayerReborn.asi.off. This
+version replaces it, and running both at once is not supported.
+Replace your old MultiplayerReborn.ini with this one: it holds only the settings this version reads.
+Before the first start, back up  Documents\Rockstar Games\Max Payne 3\Profiles  (the whole folder).
 
-* **Deathmatch**: every player for themselves.
-* **Team Deathmatch**: your gang against a rival gang.
-* **Last Stand** *(experimental)*: choose **Gang Wars** in the lobby. Each player has one life, and the gang with nobody left loses.
+Then go to MULTIPLAYER > LAN and host a match. Bot settings are in the lobby's BOT OPTIONS. The REBORN page has
+the Multiplayer Reborn switches: progression, cash, unlock limits, AI players, name tags and rank bar.
 
-**AI players**
+IF YOU PAID MONEY FOR THIS MOD, YOU WERE SCAMMED -BGROUCHO
 
-* Named AI players, each with a saved level, stats, weapons and cash.
-* Personalities that change how they fight: Balanced, Aggressive, Defensive, Marksman, Mobile and Lone Wolf.
-* They use cover, shootdodge, roll, vault, throw grenades, flank, take painkillers and loot bodies.
-* Each wears its own faction outfit *(experimental)*.
 
-**Your progression**
 
-* Ranks 1–50, XP, grinds and weapon levels, based on the game's own unlock data.
-* Cash: earn it from kills, looting and matches, then buy what you've unlocked.
-* Loadouts, attachments, bursts and your character's look, all set in the Reborn menu.
 
-**In a match**
+WHAT IS IN IT
+-------------
+This version merges two mods. Barnabots is the base; Multiplayer Reborn's systems are built on top of it.
 
-* Loot bodies for cash, ammo, painkillers, adrenaline or grenades.
-* Bursts work against AI players.
-* Vendettas, a death screen that shows your killer, XP pop-ups and a kill feed.
-* Live scores next to the match timer, and name tags over players.
-* Minimap: an enemy shows while your side can see it or while it's firing.
+From Barnabots (Max Payne 3 KEX 1.2.0 by SirBarnaby, GPL-3.0):
+  - The bots: they join the game's own LAN lobby as players and play the game's own modes.
+  - How they play: aiming, cover, movement, Shootdodge and rolls, grenades, teamwork, vendettas, bounties, taunts
+    and lobby chat.
+  - Navigation, the walk maps (plugins\walk\ready) and spawning.
+  - The match flow: lobby, match start, match end and the step back to the lobby.
+  - The lobby's BOT OPTIONS menu, the kill feed, the scoreboard rows and the minimap blips for bots.
+  - The way Bursts are played through the game itself (from Barnabots' 2.0 branch).
+  - The way your rank, cash and loadouts are shown in the game's own menus.
 
-\---
+From Multiplayer Reborn (by Barry Grouch, BGrouch0):
+  - Progression: your rank and XP on the game's own XP bar, with XP for kills, headshots, assists, Bursts and
+    match placing.
+  - The cash economy: the mod's own cash, used in the game's loadout screen. Purchases are kept for good.
+  - The AI player network (BotNetwork): named AI players from MultiplayerReborn_Players.ini. Each has its own
+    career, with rank, XP, cash, kills and weapon levels.
+  - Grinds: the game's own grinds screen counts and completes LAN play. Modes open through the game's own
+    training grinds.
+  - Weapon XP, weapon levels, and attachment and dual-wield unlocks at the game's own weapon levels.
+  - Rank limits on weapons, items and Bursts, at the game's own ranks.
+  - Adrenaline for fighting bots, for you and the bots, at half its gain.
+  - The tracking HUD: name tags (teammates within 60 m, opponents within 30 m, only when you can see them) and
+    a rank bar with your cash.
+  - The team-kill fix: damage from teammates is given back in team modes.
+  - The MPReborn profile: a separate multiplayer profile that starts new. Your Rockstar profile is not used.
+  - LAN only in the multiplayer menu (the online entries are hidden).
+  - MultiplayerReborn.ini and the AI player pool.
 
-## Requirements
+Added in the merge:
+  - The PLAYER CARD shows your MPReborn profile: rank, XP bar, kills, deaths, matches and weapons.
+  - Lobby rotation: bots come and go between matches, at most 4 in 20 s, and a seat stays empty for 3 s.
+  - The loading screen's PLAYERS tab lists the bots of the match.
+  - A 20 s countdown after a match, then back to the lobby.
+  - Melee, looting and looted-cash grinds. Looted cash goes to your cash.
+  - Your Bouncing Betty goes off when a bot comes near it.
 
-* **Max Payne 3** (Steam, PC), updated to the latest version
-* **ScriptHook for Max Payne 3** (`ScriptHook.dll`)
-* An **ASI loader** (for example `dinput8.dll` from Ultimate ASI Loader)
 
-\---
+IF YOU PAID MONEY FOR THIS MOD, YOU WERE SCAMMED -BGROUCHO
 
-## Installation
 
-1. **Back up your profile (recommended).** Copy `Documents\\Rockstar Games\\Max Payne 3\\Profiles` somewhere safe.
-2. **Install ScriptHook and an ASI loader** in your game folder, if you don't have them already. The game folder is usually `Steam\\steamapps\\common\\Max Payne 3\\Max Payne 3`, the folder with `MaxPayne3.exe`.
-3. **Copy the mod files** into the same folder:
 
-   * `MultiplayerReborn.asi`
-   * `MultiplayerReborn.ini`
-4. **Add the map data.** Unzip `MapData.zip` into the `MPReborn` folder inside the game folder, so the files end up in `MPReborn\\MapData\\`. If `MPReborn` doesn't exist, create it.
-5. **Start the game** and go to **Multiplayer**.
 
-The finished game folder should look like this:
+SETTINGS (MultiplayerReborn.ini)
+--------------------------------
+[Progression]    progression on/off, rank limits, rank bar, XP values, headshot bones, Burst XP, grind rewards
+[Economy]        cash on/off, match placing cash, grind reward cash
+[KillEffects]    the "+XP" pop-up and kill XP
+[TeamDeathmatch] assist XP and the assist damage threshold
+[Adrenaline]     adrenaline for kills and hits
+[Network]        AI players from the pool (off = Barnabots' own bots)
+[Bots]           the AI players' own cash
+[Hud]            name tags
+[Profile]        the MPReborn profile on/off
+Each setting is explained in the file.
 
-```
-Max Payne 3\\
-├─ MaxPayne3.exe
-├─ ScriptHook.dll
-├─ dinput8.dll              (ASI loader)
-├─ MultiplayerReborn.asi
-├─ MultiplayerReborn.ini
-└─ MPReborn\\
-   └─ MapData\\              (from MapData.zip)
-```
+IF YOU PAID MONEY FOR THIS MOD, YOU WERE SCAMMED -BGROUCHO
 
-\---
+THE MPREBORN PROFILE
+--------------------
+The mod keeps its own multiplayer profile in MPReborn\Profile\<id>\. It starts new, like a new player: rank 1,
+no cash, no purchases, the preset loadouts and every grind at 0.
+  - At the game's start, your own Rockstar multiplayer files (MP3_STATS, MP3_LOADOUT, MP3_PLAYERCUSTOM,
+    cloudsavedata.dat, 50115E4F.dat) are copied to Documents\Rockstar Games\Max Payne 3\KEX backups\MPReborn -
+    your own profile\, and the MPReborn copies take their place. When the game closes, your files go back.
+    After a crash, this happens at the next start.
+  - Single-player files (MP3_PROGRESSION, MP3_PROG_BACKUP) are never copied or changed.
+  - To start over: close the game, then delete MPReborn\Profile or MPReborn\MPEmulator\
+    MultiplayerReborn_Progress.ini. The old profile is kept in KEX backups.
+  - To turn it off: set ModProfile=0 under [Profile] in MultiplayerReborn.ini.
+Your progress is kept in MPReborn\MPEmulator\MultiplayerReborn_Progress.ini. The AI players' careers are kept in
+MPReborn\MPEmulator\BotNetwork.ini. The mod makes both files.
 
-## How to play
+IF YOU PAID MONEY FOR THIS MOD, YOU WERE SCAMMED -BGROUCHO
 
-1. Go to **Multiplayer**, then **LAN**, and host a match on your own. (Playlist and Private Match are hidden while the mod is installed.)
-2. In the lobby, choose a mode (**Deathmatch**, **Team Deathmatch**, or **Gang Wars** for Last Stand) and a map.
-3. Start the match. The AI players join when the match timer starts.
-4. Press **F7** at any time to open the Reborn menu.
 
-If another human player joins, the AI players are removed.
 
-\---
 
-## Controls
+WHAT WORKS AND WHAT DOESN'T
+---------------------------
+Seen working in play:
+  - Bots in LAN matches: Deathmatch and its variants, Team Deathmatch, Gang Wars, Dead Men Walking.
+  - Your rank and XP on the game's XP bar; the PLAYER CARD shows your MPReborn profile.
+  - Cash in the game's loadout screen, with purchases kept for good.
+  - AI players with their own careers, shown on the scoreboard.
+  - Headshot and assist XP with the game's XP pop-up.
+  - The game's grinds screen counts LAN play (kills, headshots, melee, weapons, streaks, assists, wins, Bursts,
+    looting).
+  - Grinds complete when their goal is reached.
+  - Modes open through the training grinds.
+  - Rank limits on unlocks.
+  - Weapon levels: weapons level up, and attachments unlock and can be equipped.
+  - Lobby rotation.
+  - Adrenaline for you and the bots.
+  - Bots' Bursts, shown on the death screen when a bot kills you with one.
+  - The post-match countdown and the return to the lobby.
+  - Name tags and the rank bar.
+  - The scoreboard.
+  - LAN only in the multiplayer menu.
+  - Bouncing Betty against bots.
+  - Team kills: a single hit from a teammate is given back.
+Known problems:
+  - The game sometimes crashes when it goes back to the lobby after a match.
+  - Team kills still happen when a teammate keeps shooting or kills in one blow.
+  - Flexible Killer does not complete: it moves up once per match instead of counting kills with each preset.
+  - The bots in the loading screen's PLAYERS tab show for a second and then disappear.
+  - Weapon XP does not always show in the game's menus.
+  - A loading screen can now and then show a white box instead of the map picture.
+  - Bodies are cleared during a match as in the game.
+Not in this version:
+  - Clicking a bot's name in the pre-match lobby to see its stats.
+  - Buying Burst level upgrades.
+  - The death-screen bullet sprites.
+  - Mode objective and item grinds.
 
-|Key|What it does|
-|-|-|
-|**F7**|Open the Reborn menu (loadouts, character, career, weapons, bursts, grinds, stats, AI players)|
-|**F10**|Start or stop the AI players; after a match, start a rematch|
-|**E** (hold)|Loot a body. In Last Stand, once you're out: watch the next teammate|
-|**V**|Declare a vendetta on the player who keeps killing you (on the death screen)|
-|**Tab**|Show the scoreboard|
 
-In the Reborn menu: **Up/Down** or **W/S** move, **Left/Right**, **A/D** or **Q/E** switch tabs, **Enter** selects, **Esc** or **Backspace** goes back.
+IF YOU PAID MONEY FOR THIS MOD, YOU WERE SCAMMED -BGROUCHO
 
-All keys can be changed in `MultiplayerReborn.ini`.
 
-\---
+IF SOMETHING GOES WRONG
+-----------------------
+The plugin writes plugins\MP3Kex.log, and keeps the one before as MP3Kex.prev.log. After a crash, copy
+MP3Kex.prev.log somewhere before you start the game again.
 
-## Settings
+To remove the mod: close the game, then delete plugins\MP3Kex.asi and plugins\MP3KexLogic.dll. Your own
+multiplayer files are back by then, because they go back when the game closes. After a crash, copy them back from
+KEX backups\MPReborn - your own profile\ first.
 
-Everything is in `MultiplayerReborn.ini`, and each option is explained in the file. Every feature can be turned off there, for example:
 
-* `\[LastStand] Mode=0`: Gang Wars plays as a normal team match instead of Last Stand
-* `\[Bots] Outfits=0`: bots don't get their own outfits
-* `\[Bots] Looting=0`: bots don't loot bodies
-* `\[Looting] Prompt=0`: use a simple "HOLD TO LOOT" prompt instead of the game's ring icon
-* `\[Minimap] BotBlips=1`: always show AI players on the minimap
 
-\---
 
-## Uninstall
+LICENCE AND SOURCE
+------------------
+GPL-3.0 (LICENSE.txt), the same as Barnabots. The full source of this version is in source\: a zip of the source
+tree, plus SOURCE_COMMIT.txt with its commit. Barnabots' own README is source\README-Barnabots.md.
+NOTICE.txt says who made what.
 
-Delete these from the game folder:
-
-* `MultiplayerReborn.asi`
-* `MultiplayerReborn.ini`
-* `MultiplayerReborn.log`
-* `MultiplayerReborn\_Progress.ini` and `MultiplayerReborn\_Players.ini`, if present (your progress and the AI players' list)
-* The `MPReborn` folder (map data, AI careers, your character)
-
-Nothing else in the game is changed.
-
-\---
-
-## Good to know
-
-* **LAN only, enforced.** The mod hides the Playlist, Private Match and Last Played entries in the multiplayer menu. If a non-LAN session is entered anyway, the mod switches itself off for that session and undoes every change it makes to the game. It never runs in online matches.
-* **No online tampering.** The mod doesn't bypass Steam DRM or Rockstar sign-in, and it doesn't touch your online profile.
-* **Your progress is separate.** Ranks, unlocks and cash earned with the mod are kept in the mod's own files.
-* **AI players are not real network players.** The game's own scoreboard and online stats don't count them; the mod keeps its own scores.
-* **Version history** is in `CHANGELOG.md`.
-
-\---
-
-## Credits
-
-* ScriptHook and the Max Payne 3 native SDK by alloc8or
-* Max Payne 3 by Rockstar Games. This is a fan-made mod, not affiliated with Rockstar Games.
+IF YOU PAID MONEY FOR THIS MOD, YOU WERE SCAMMED -BGROUCHO
 
